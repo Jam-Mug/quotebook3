@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./fonts/fonts.css" />
+    <link rel="stylesheet" href="./style/variables.css" />
+    <link rel="stylesheet" href="./style/main.css" />
+    <link rel="stylesheet" href="./style/globals.css" />
+    <link rel="icon" href="data:," sizes="32x32" />
+    <link rel="icon" href="data:," type="image/svg+xml" />
+    <title>цитатник</title>
+  </head>
+
+  <body>
+    <header class="header">
+      <a class="logo" href="">
+        <h1 class="logo-txt">"цитат<span>ник"</span></h1>
+        
+      </a>
+      <section class="section">
+        <nav class="categories">
+          <button class="category" data-cat="writers">Писатели</button>
+          <button class="category" data-cat="artists">Художники</button>
+          <button class="category" data-cat="politicians">Политики</button>
+        </nav>
+        <button class="ambassar" id="ambassarBtn">Для ваших цитат</button>
+        <nav class="categories">
+          <button class="category" data-cat="scientists">Учёные</button>
+          <button class="category" data-cat="composers">Композиторы</button>
+          <button class="category" data-cat="users">Нынешние мыслители</button>
+        </nav>
+      </section>
+
+      <div class="modal-overlay" id="regModal">
+        <div class="modal">
+          <button type="button" id="closeRegModal" class="close-btn">×</button>
+          <h2 id="authTitle">Регистрация</h2>
+          <form id="regForm">
+            <label for="regEmail">Email</label>
+            <input type="email" id="regEmail" required />
+            <label for="regName">Имя</label>
+            <input type="text" id="regName" maxlength="80" required />
+            <label for="regSurname">Фамилия</label>
+            <input type="text" id="regSurname" maxlength="80" required />
+            <label for="regPassword">Пароль (от 8 символов)</label>
+            <input type="password" id="regPassword" minlength="8" maxlength="128" autocomplete="new-password" required />
+            <label for="regPhoto">Фото профиля (необязательно, до 5 МБ)</label>
+            <input type="file" id="regPhoto" accept="image/jpeg,image/png,image/webp" />
+            <button type="submit">Зарегистрироваться</button>
+          </form>
+          <form id="loginForm" hidden>
+            <label for="loginEmail">Email</label>
+            <input type="email" id="loginEmail" autocomplete="email" required />
+            <label for="loginPassword">Пароль</label>
+            <input type="password" id="loginPassword" autocomplete="current-password" required />
+            <button type="submit">Войти</button>
+          </form>
+          <p id="authError" role="alert"></p>
+          <button type="button" id="switchAuth" class="auth-link">Уже есть аккаунт? Войти</button>
+        </div>
+      </div>
+    </header>
+    <div id="overlayDim" class="profile-overlay" hidden></div>
+    <aside id="sidePanel" class="profile-panel" aria-label="Личный кабинет" hidden>
+      <button type="button" id="closePanel" class="close-btn" aria-label="Закрыть">×</button>
+      <h2>Личный кабинет</h2>
+      <div id="profileAvatar" class="profile-avatar" aria-label="Фото профиля"><span id="profileInitial"></span><img id="profilePhoto" alt="Фото профиля" hidden /></div>
+      <p id="profileName"></p>
+      <p id="profileEmail"></p>
+      <label for="profilePhotoInput">Добавить или заменить фото</label>
+      <input type="file" id="profilePhotoInput" accept="image/jpeg,image/png,image/webp" />
+      <button type="button" id="uploadPhotoBtn" class="profile-action">Сохранить фото</button>
+      <h3>Ваши цитаты</h3>
+      <form id="quoteForm">
+        <label for="newQuote">Новая цитата (до 500 символов)</label>
+        <textarea id="newQuote" rows="3" maxlength="500" required placeholder="Поделитесь своей мыслью"></textarea>
+        <button type="submit" class="profile-action">Добавить цитату</button>
+      </form>
+      <p id="quoteStatus" role="status"></p>
+      <ul id="myQuotes"></ul>
+      <p id="profileError" role="alert"></p>
+      <button type="button" id="logoutBtn" class="profile-action">Выйти</button>
+      <button type="button" id="deleteAccountBtn" class="profile-action delete-account">Удалить аккаунт</button>
+    </aside>
+
+    <main class="main">
+      <div class="slogan" id="slogan">
+        плыви <span>по течению</span> <span1>своих</span1> <span2>мыслей</span2>
+      </div>
+      <div class="quote-card" id="quoteCard">
+        <div class="author-placeholder" id="authorPhoto">А</div>
+        <div class="quote-content">
+          <p class="quote-text" id="quoteText"></p>
+          <p class="quote-author" id="quoteAuthor"></p>
+        </div>
+      </div>
+
+      <button class="next-btn" id="nextBtn" style="display: none">Далее</button>
+    </main>
+
+    <footer class="footer">
+      <div class="contacts">
+        Цитатник · учебный проект
+      </div>
+    </footer>
+    
+    <script src="./scripts/app.js"></script>
+  </body>
+</html>

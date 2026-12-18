@@ -1,0 +1,11 @@
+.venv/
+venv/
+.idea/
+__pycache__/
+*.pyc
+*.db
+*.db-*
+users.json
+users.tmp
+profile_photos/
+.env
